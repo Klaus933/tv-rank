@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(start \"\" \"E:\\\\AI Claude Code文件\\\\电视剧收视看板\\\\index.html\")",
+      "Bash(node -c:*)"
+    ]
+  }
+}

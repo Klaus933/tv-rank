@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公网节目集实时收视榜单</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header>
+            <h1><i class="fas fa-chart-line"></i> 公网节目集实时收视榜单</h1>
+            <div class="header-controls">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="搜索电视剧...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                <button id="exportBtn" class="export-btn">
+                    <i class="fas fa-download"></i> 导出数据
+                </button>
+            </div>
+        </header>
+
+        <!-- 平台选择标签 -->
+        <div class="platform-tabs">
+            <button class="tab-btn" data-platform="all">全部平台</button>
+            <button class="tab-btn" data-platform="iqiyi">爱奇艺</button>
+            <button class="tab-btn" data-platform="youku">优酷</button>
+            <button class="tab-btn" data-platform="tencent">腾讯视频</button>
+            <button class="tab-btn" data-platform="mango">芒果TV</button>
+        </div>
+
+        <!-- 榜单类型筛选器 -->
+        <div class="content-type-filter-container">
+            <div class="type-tabs">
+                <button class="type-tab active" data-type="all">
+                    <i class="fas fa-th-large"></i> 全部
+                </button>
+            </div>
+            <div id="rankTypeContainer" class="type-tabs">
+                <div class="loading-type">请先选择平台...</div>
+            </div>
+        </div>
+    </div>
+
+        <main>
+            <!-- 实时排行榜 -->
+            <section class="ranking-section">
+                <h2><i class="fas fa-trophy"></i> 实时排行榜</h2>
+                <div class="ranking-container">
+                    <div class="ranking-tabs">
+                        <button class="ranking-tab active" data-type="hot">热播榜</button>
+                        <button class="ranking-tab" data-type="rising">上升榜</button>
+                        <button class="ranking-tab" data-type="classic">经典榜</button>
+                    </div>
+                    <div id="rankingList" class="ranking-list">
+                        <!-- 排行榜内容将通过JS动态生成 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 收视趋势图表 -->
+            <section class="charts-section">
+                <h2><i class="fas fa-chart-bar"></i> 收视趋势</h2>
+
+                <!-- 电视剧选择区域 -->
+                <div class="show-trend-selector">
+                    <div class="show-select-container">
+                        <label for="showSelect"><i class="fas fa-tv"></i> 选择电视剧：</label>
+                        <select id="showSelect" class="show-select">
+                            <option value="">-- 请选择电视剧 --</option>
+                        </select>
+                        <button id="showTrendBtn" class="btn-primary">
+                            <i class="fas fa-chart-line"></i> 查看趋势
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 热播TOP10趋势图 -->
+                <div class="top10-trend-container">
+                    <div class="top10-trend-header">
+                        <h3 class="section-subtitle">
+                            <i class="fas fa-fire"></i> 当前热播TOP10全平台趋势
+                        </h3>
+                    </div>
+                    <div class="chart-wrapper chart-large">
+                        <canvas id="top10TrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 电视剧趋势图 -->
+                <div id="showTrendChartContainer" class="show-trend-container" style="display: none;">
+                    <h3 class="section-subtitle">
+                        <i class="fas fa-chart-line"></i> <span id="showTrendTitle"></span>
+                    </h3>
+                    <div class="chart-wrapper chart-large">
+                        <canvas id="showTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 平台趋势图 -->
+                <div class="charts-container">
+                    <div class="chart-wrapper">
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="ratingsChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 热门剧集详情 -->
+            <section class="details-section">
+                <h2><i class="fas fa-star"></i> 热门剧集</h2>
+                <div id="detailsGrid" class="details-grid">
+                    <!-- 剧集详情卡片将通过JS动态生成 -->
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部 -->
+        <footer>
+            <p>&copy; 2024 公网节目集实时收视榜单 | 数据实时更新</p>
+        </footer>
+    </div>
+
+    <!-- 详情模态框 -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modalBody">
+                <!-- 模态框内容将通过JS动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 演员详情模态框 -->
+    <div id="actorDetailModal" class="modal actor-modal">
+        <div class="modal-content actor-modal-content-wrapper">
+            <span class="close actor-modal-close">&times;</span>
+            <div id="actorModalBody">
+                <!-- 演员详情内容将通过JS动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 引入自定义JS -->
+    <script src="js/api.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/data-manager.js"></script>
+    <script src="js/chart-manager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
