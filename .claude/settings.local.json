@@ -2,7 +2,30 @@
   "permissions": {
     "allow": [
       "Bash(start \"\" \"E:\\\\AI Claude Code文件\\\\电视剧收视看板\\\\index.html\")",
-      "Bash(node -c:*)"
+      "Bash(node -c:*)",
+      "Bash(node:*)",
+      "Bash(npm:*)",
+      "Bash(vercel)",
+      "Bash(vercel login)",
+      "Bash(surge --domain:*)",
+      "Bash(surge login:*)",
+      "Bash(surge --help:*)",
+      "Bash(python -m http.server:*)",
+      "Bash(npx http-server -p 8080)",
+      "Bash(npx localtunnel:*)",
+      "Bash(curl:*)",
+      "Bash(dir:*)",
+      "Bash(npx http-server:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(taskkill /F /PID 23672)",
+      "Bash(taskkill:*)",
+      "Bash(npx serve -l 3000 -s)",
+      "Bash(npx serve:*)",
+      "Bash(ngrok http:*)",
+      "Bash(git config:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
     ]
   }
 }
